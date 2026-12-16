@@ -1,0 +1,16 @@
+{
+  "name": "apertura-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Un espacio para entender y practicar la Apertura Italiana con blancas.",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/study.test.js",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "chess.js": "1.4.0"
+  }
+}

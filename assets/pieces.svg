@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Piezas vectoriales originales de Apertura Lab. Heredan relleno y trazo. -->
+  <symbol id="p" viewBox="0 0 48 48"><circle cx="24" cy="12" r="6"/><path d="M18 21h12l-3 6 2 7H19l2-7Z"/><path d="M16 35h16l3 6H13Z"/><path d="M18 21h12M19 34h10" fill="none"/></symbol>
+  <symbol id="r" viewBox="0 0 48 48"><path d="M12 7h7v6h5V7h5v6h5V7h3v13l-5 4 1 12H16l1-12-5-4Z"/><path d="M14 36h21l3 5H11Z"/><path d="M13 20h23M17 25h15M17 33h15" fill="none"/></symbol>
+  <symbol id="n" viewBox="0 0 48 48"><path d="M15 36c0-7 3-11 11-15l-1 10h11c2-12-2-19-11-21l-4-5-1 8-9 11 5 5 8-5"/><path d="M14 36h22l2 5H12Z"/><path d="m17 24 4-1M26 14c4 3 6 6 6 12" fill="none"/><circle cx="23" cy="17" r="1.4" stroke="none" fill="#9da98b"/></symbol>
+  <symbol id="b" viewBox="0 0 48 48"><circle cx="24" cy="6" r="2.5"/><path d="M24 9c-3 4-11 9-9 15 1 3 5 5 9 5s8-2 9-5c2-6-6-11-9-15Z"/><path d="m24 13-4 8M18 30h12l-2 5h-8Z"/><path d="M15 36h18l4 5H11Z"/><path d="M18 25h12" fill="none"/></symbol>
+  <symbol id="q" viewBox="0 0 48 48"><path d="m11 15 7 6 6-12 6 12 7-6-5 18H16Z"/><circle cx="10" cy="12" r="3"/><circle cx="24" cy="7" r="3"/><circle cx="38" cy="12" r="3"/><path d="M15 34h18l4 7H11Z"/><path d="M17 28h14M16 34h16" fill="none"/></symbol>
+  <symbol id="k" viewBox="0 0 48 48"><path d="M24 4v9M20 8h8" fill="none" stroke-width="3"/><path d="M24 17c-4-7-13-5-13 2 0 5 7 9 7 15h12c0-6 7-10 7-15 0-7-9-9-13-2Z"/><path d="M16 34h16l4 7H12Z"/><path d="M24 17v13M17 29h14" fill="none"/></symbol>
+</svg>
