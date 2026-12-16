@@ -50,17 +50,18 @@ for (const branch of [
   { from: 'g8', to: 'f6', response: 'd3', text: 'refuerza e4' },
   { from: 'h7', to: 'h6', response: 'd4', text: 'disputar el centro' },
 ]) {
-  test(`rama ${branch.to}: respuesta, explicación, final, deshacer y reiniciar`, async ({ page, isMobile }) => {
+  test(`rama ${branch.to}: respuesta, explicación, continuación, deshacer y reiniciar`, async ({ page, isMobile }) => {
     await reachItalian(page, isMobile);
     await move(page, branch.from, branch.to, isMobile);
     await expect(page.locator('#white-move')).toHaveText(`4. ${branch.response}`);
     await expect(page.locator('#explanation')).toContainText(branch.text);
-    await expect(page.locator('#status-title')).toHaveText('¡Terminaste esta línea!');
-    await expect(page.locator('#status-message')).toContainText('Deshacer');
+    await expect(page.locator('#status-title')).toHaveText('Te toca explorar');
+    await expect(page.locator('#status-message')).toContainText('Seguí jugando');
+    await expect(page.locator('#response-origin')).toHaveText('Respuesta de repertorio');
     await expect(page.locator('#move-history')).toContainText('Cf3');
     await expect(page.locator('#move-history')).toContainText('Cc6');
     await expect(page.locator('#progress-count')).toHaveText('4 de 4');
-    await expect(square(page, 'a7')).toBeDisabled();
+    await expect(square(page, 'a7')).toBeEnabled();
     await expect(square(page, 'a7')).toHaveAttribute('aria-label', /peón de negras/);
     await activate(page.locator('#undo'), isMobile);
     await expect(page.locator('#white-move')).toHaveText('3. Ac4');
@@ -81,11 +82,11 @@ for (const branch of [
 
 test('jugada legal fuera del repertorio, deshacer y reiniciar', async ({ page, isMobile }) => {
   await move(page, 'c7', 'c5', isMobile);
-  await expect(page.locator('#status-title')).toHaveText('Esta posición todavía no tiene una respuesta cargada');
+  await expect(page.locator('#response-origin')).toHaveText('Sugerencia del motor', { timeout: 15000 });
   await expect(square(page, 'c5')).toHaveAttribute('aria-label', /peón de negras/);
   await expect(page.locator('#move-history')).toContainText('c5');
-  await expect(page.locator('#white-move')).toHaveText('1. e4');
-  await expect(square(page, 'e7')).toBeDisabled();
+  await expect(page.locator('#white-move')).not.toHaveText('1. e4');
+  await expect(square(page, 'e7')).toBeEnabled();
   await expect(square(page, 'e7')).toHaveAttribute('aria-label', /peón de negras/);
   await activate(page.locator('#undo'), isMobile);
   await expect(square(page, 'c7')).toHaveAttribute('aria-label', /peón de negras/);

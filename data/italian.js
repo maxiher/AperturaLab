@@ -1,7 +1,8 @@
 // El repertorio usa coordenadas UCI (origen + destino), independientes del idioma.
-// Cada clave es la secuencia completa anterior a la respuesta, separada por espacios.
+// Cada clave documenta el orden original anterior a la respuesta, separado por espacios.
+// El entrenador compila estos órdenes a un índice por posición (FEN de cuatro campos).
 // La clave vacía define la primera jugada automática de las blancas.
-// Agregar una apertura no requiere cambiar el tablero ni las reglas de ajedrez.
+// terminal marca el fin del tramo cargado, pero permite seguir con el motor.
 export const italian = {
   id: 'italiana-blancas',
   name: 'Apertura Italiana',

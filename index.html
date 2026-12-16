@@ -25,25 +25,29 @@
     <main class="workspace">
       <div class="page-heading">
         <div>
-          <p class="eyebrow">TU REPERTORIO · CON BLANCAS</p>
+          <p id="page-eyebrow" class="eyebrow">TU REPERTORIO · CON BLANCAS</p>
           <h1>Apertura Italiana<span>.</span></h1>
           <p class="intro">No memorices jugadas. Entendé las ideas.</p>
         </div>
-        <span class="opening-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4m-2-2h4M9 11a3 3 0 1 1 6 0c0 2-2 3-2 5h-2c0-2-2-3-2-5ZM8 20h8M9 17h6"/></svg>3 variantes para explorar</span>
+        <div class="mode-selector" role="group" aria-label="Modo de la Apertura Italiana">
+          <button id="mode-train" type="button" aria-pressed="true">Entrenar</button>
+          <button id="mode-explore" type="button" aria-pressed="false">Explorar</button>
+        </div>
       </div>
+      <p id="mode-error" class="mode-error" role="alert" hidden></p>
 
       <div class="study-layout">
         <section class="board-panel" aria-label="Tablero de práctica">
           <div class="player-strip">
-            <div class="player-identity"><span class="player-piece player-piece--black"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="assets/pieces.svg#p"></use></svg></span><div><strong>Negras</strong><span>Vos elegís la respuesta</span></div></div>
+            <div class="player-identity"><span class="player-piece player-piece--black"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="assets/pieces.svg#p"></use></svg></span><div><strong>Negras</strong><span id="black-subtitle">Vos elegís la respuesta</span></div></div>
             <span id="turn-badge" class="turn-badge">Tu turno</span>
           </div>
           <div class="board-frame">
             <div id="board" class="board" role="group" aria-label="Tablero de ajedrez, visto desde las blancas. Elegí una pieza negra y su destino."></div>
           </div>
           <div class="player-strip player-strip--bottom">
-            <div class="player-identity"><span class="player-piece player-piece--white"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="assets/pieces.svg#p"></use></svg></span><div><strong>Blancas</strong><span>Apertura Lab</span></div></div>
-            <span class="automatic-label">Respuesta automática</span>
+            <div class="player-identity"><span class="player-piece player-piece--white"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="assets/pieces.svg#p"></use></svg></span><div><strong>Blancas</strong><span id="white-subtitle">Apertura Lab</span></div></div>
+            <span id="automatic-label" class="automatic-label">Respuesta automática</span>
           </div>
           <div class="board-controls">
             <button id="undo" class="button button--primary" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M5 10h9a6 6 0 0 1 0 12" transform="translate(0 -2)"/></svg>Deshacer</button>
@@ -55,20 +59,34 @@
         </section>
 
         <aside class="study-sidebar" aria-label="Ideas e historial de la apertura">
-          <div class="practice-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><p>Vos movés las <strong>negras</strong>. <br>Descubrí qué buscan las blancas.</p></div>
+          <div class="practice-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><p id="practice-instructions">Vos movés las <strong>negras</strong>. <br>Descubrí qué buscan las blancas.</p></div>
 
-          <section class="idea-card" aria-labelledby="idea-label" aria-live="polite" aria-atomic="true">
+          <section id="trainer-idea" class="idea-card" aria-labelledby="idea-label" aria-live="polite" aria-atomic="true">
             <p id="idea-label" class="eyebrow">LA IDEA DE LAS BLANCAS</p>
+            <span id="response-origin" class="response-origin">Respuesta de repertorio</span>
             <div class="move-heading"><span id="white-move" class="move-token">1. e4</span><span class="move-caption">Última respuesta</span></div>
             <h2 id="idea-title">El centro, primero.</h2>
             <p id="explanation" class="explanation">Las blancas ocupan el centro y abren camino para el alfil de f1 y la dama. Ahora elegí una respuesta con negras.</p>
-            <div class="line-progress"><div class="progress-label"><span>Recorrido de la línea</span><span id="progress-count">1 de 4</span></div><div id="progress-track" class="progress-track" aria-hidden="true"><span class="filled"></span><span></span><span></span><span></span></div></div>
+            <div id="line-progress" class="line-progress"><div class="progress-label"><span>Recorrido de la línea</span><span id="progress-count">1 de 4</span></div><div id="progress-track" class="progress-track" aria-hidden="true"><span class="filled"></span><span></span><span></span><span></span></div></div>
+          </section>
+
+          <section id="explorer-panel" class="explorer-panel" aria-labelledby="explore-position-title" hidden>
+            <p class="eyebrow">EXPLORÁ LA ITALIANA</p>
+            <h2 id="explore-position-title">La posición tiene nombre</h2>
+            <ul id="position-names" class="position-names" aria-live="polite"></ul>
+            <p id="explore-idea" class="explore-idea"></p>
+            <h3>Elegí la próxima jugada</h3>
+            <p id="masters-note" class="masters-note"></p>
+            <ul id="catalogue-moves" class="continuations" aria-label="Continuaciones del catálogo y de Masters"></ul>
+            <p id="no-continuations" class="empty-continuations" hidden></p>
+            <details id="other-moves-details"><summary id="other-moves-label">Otras jugadas legales</summary><ul id="other-moves" class="continuations" aria-label="Jugadas legales fuera del catálogo y del listado de Masters"></ul></details>
           </section>
 
           <div id="position-status" class="position-status" role="status" aria-live="polite" aria-atomic="true">
             <span id="status-icon" class="status-icon" aria-hidden="true">♟</span>
             <div><strong id="status-title">Te toca explorar</strong><p id="status-message">Mové las negras para ver cómo sigue la apertura.</p></div>
           </div>
+          <button id="retry-engine" class="button button--secondary" type="button" hidden>Reintentar respuesta del motor</button>
 
           <section class="history-card" aria-labelledby="history-heading">
             <div class="history-heading"><h2 id="history-heading">La partida, paso a paso</h2><span>NOTACIÓN ES</span></div>
@@ -76,6 +94,20 @@
           </section>
         </aside>
       </div>
+
+      <section id="catalogue-browser" class="catalogue-browser" aria-labelledby="catalogue-heading" hidden>
+        <div class="catalogue-heading"><div><p class="eyebrow">ENCONTRÁ TU PRÓXIMO CAMINO</p><h2 id="catalogue-heading">El mapa de la Italiana</h2><p>193 entradas, con sus nombres y órdenes originales. Las rutas relacionadas entran por el Gambito Escocés.</p></div></div>
+        <div id="opened-route" class="opened-route" hidden><p class="eyebrow">ORDEN ORIGINAL ABIERTO</p><strong id="opened-route-title"></strong><p id="opened-route-scope"></p><p id="opened-route-sequence"></p><span>El historial del tablero conserva tus jugadas. Reiniciar vuelve a la raíz después de 3.Ac4.</span></div>
+        <div class="catalogue-filters"><div class="search-field"><label for="catalogue-search">Buscá por nombre, familia o ECO</label><input id="catalogue-search" type="search" placeholder="Evans, Fegatello, C57…" autocomplete="off" aria-controls="catalogue-results"></div><div class="scope-field"><label for="catalogue-scope">Órdenes de entrada</label><select id="catalogue-scope"><option value="all">Todas las entradas</option><option value="root">Desde 3.Ac4 (184)</option><option value="related">Rutas relacionadas (9)</option></select></div></div>
+        <p id="catalogue-count" class="catalogue-count" role="status" aria-live="polite"></p>
+        <ul id="catalogue-results" class="catalogue-results"></ul>
+        <p id="catalogue-empty" hidden>No encontramos variantes con esa búsqueda. Probá otro nombre o código ECO.</p>
+        <button id="catalogue-more" class="button button--secondary" type="button">Mostrar más entradas</button>
+        <p class="catalogue-attribution">Nombres y órdenes: <a href="https://github.com/lichess-org/chess-openings/tree/48a8c0e733facfdc9a3723fe882e51ec28014074" target="_blank" rel="noopener noreferrer">Lichess Chess Opening Names</a>, CC0-1.0 · revisión <code>48a8c0e733facfdc9a3723fe882e51ec28014074</code>. Datos de Masters guardados el 16/12/2026. No se consultan servicios externos al explorar.</p>
+      </section>
+
+      <dialog id="promotion-dialog" aria-labelledby="promotion-title"><h2 id="promotion-title">Elegí la pieza para coronar</h2><div class="promotion-options"><button type="button" data-promotion="q">Dama</button><button type="button" data-promotion="r">Torre</button><button type="button" data-promotion="b">Alfil</button><button type="button" data-promotion="n">Caballo</button></div><form method="dialog"><button class="button button--secondary" type="submit">Cancelar</button></form></dialog>
+      <details class="engine-credits"><summary>Stockfish · motor y licencia</summary><p>Stockfish.js 18.0.8, de Chess.com y los colaboradores de Stockfish. <a href="vendor/stockfish/Copying.txt" target="_blank" rel="noopener noreferrer">Licencia GPLv3</a> · <a href="vendor/stockfish/stockfish.js-18.0.8-source.tar.gz" download>Código fuente de esta versión</a> · <a href="vendor/stockfish/nn-9067e33176e8.nnue" download>Red neuronal</a> · <a href="vendor/stockfish/AUTHORS" target="_blank" rel="noopener noreferrer">Autores</a>.</p></details>
       <footer class="page-footer"><span>Una jugada. Una idea. Un poco más de ajedrez.</span><span>Apertura Lab <span class="version">v0.1</span></span></footer>
     </main>
     <noscript><p class="noscript">Activá JavaScript en tu navegador para usar el tablero.</p></noscript>

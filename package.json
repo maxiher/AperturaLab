@@ -6,7 +6,7 @@
   "description": "Un espacio para entender y practicar la Apertura Italiana con blancas.",
   "scripts": {
     "start": "node scripts/serve.js",
-    "test": "node --test tests/study.test.js",
+    "test": "node --test tests/*.test.js",
     "test:browser": "playwright test"
   },
   "devDependencies": {

@@ -27,17 +27,15 @@ for (const [blackMove, whiteSan, text] of [
   [['g8', 'f6'], 'd3', /refuerza e4.*diagonal del alfil de c1/],
   [['h7', 'h6'], 'd4', /disputar el centro/],
 ]) {
-  test(`rama ${blackMove.join('')} responde ${whiteSan}, explica y termina`, () => {
+  test(`rama ${blackMove.join('')} responde ${whiteSan}, explica y permite seguir`, () => {
     const study = new OpeningStudy(italian);
     reachItalian(study);
     assert.equal(study.playBlackMove(...blackMove).ok, true);
     assert.equal(study.history.at(-1).san, whiteSan);
     assert.match(study.response.explanation, text);
-    assert.equal(study.status, 'complete');
-    assert.equal(study.canPlay, false);
-    const fen = study.chess.fen();
-    assert.equal(study.playBlackMove('a7', 'a6').ok, false);
-    assert.equal(study.chess.fen(), fen);
+    assert.equal(study.status, 'playing');
+    assert.equal(study.canPlay, true);
+    assert.equal(study.responseSource, 'repertoire');
   });
 }
 
@@ -54,7 +52,7 @@ test('una jugada legal fuera del repertorio queda en el tablero y se puede desha
   const study = new OpeningStudy(italian);
   const fen = study.chess.fen();
   assert.equal(study.playBlackMove('c7', 'c5').ok, true);
-  assert.equal(study.status, 'uncovered');
+  assert.equal(study.status, 'thinking');
   assert.equal(study.chess.get('c5').color, 'b');
   assert.deepEqual(study.chess.history(), ['e4', 'c5']);
   assert.equal(study.chess.turn(), 'w');
@@ -71,7 +69,7 @@ test('salir del repertorio después de Ac4 conserva también la explicación ant
   const fen = study.chess.fen();
   const response = study.response;
   study.playBlackMove('a7', 'a6');
-  assert.equal(study.status, 'uncovered');
+  assert.equal(study.status, 'thinking');
   assert.equal(study.history.at(-1).san, 'a6');
   assert.equal(study.response, response);
   study.undo();
@@ -86,7 +84,7 @@ test('deshacer retira ambas jugadas, restaura la idea y permite recorrer otras r
   const response = study.response;
   for (const move of [['f8', 'c5'], ['g8', 'f6'], ['h7', 'h6']]) {
     study.playBlackMove(...move);
-    assert.equal(study.status, 'complete');
+    assert.equal(study.status, 'playing');
     assert.equal(study.undo(), true);
     assert.equal(study.chess.fen(), fen);
     assert.equal(study.response, response);
